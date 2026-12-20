@@ -1,3 +1,5 @@
+import java.net.URL
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -35,7 +37,7 @@ tasks.register("downloadHandModel") {
         if (!handModel.exists()) {
             try {
                 handModel.parentFile.mkdirs()
-                java.net.URL("https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task")
+                URL("https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task")
                     .openStream().use { i -> handModel.outputStream().use { o -> i.copyTo(o) } }
             } catch (e: Exception) {
                 handModel.delete()
