@@ -100,7 +100,7 @@ private fun VrCameraContent() {
         VrItem("m-pos", "Info pos", Icons.Outlined.SwapVert) { prefs.hudTop = !prefs.hudTop },
         VrItem("m-center", "Recenter", Icons.Outlined.GpsFixed) { recenter++ },
         VrItem("m-pano", "360 photo", Icons.Outlined.Panorama) { AppState.go(Screen.PANORAMA) },
-        VrItem("m-360v", "360 video", Icons.Outlined.ThreeDRotation, active = rec360) { if (!cam.isRecording) rec360 = !rec360 },
+        VrItem("m-360v", "360 video", Icons.Outlined.Public, active = rec360) { if (!cam.isRecording) rec360 = !rec360 },
         VrItem("m-exit", "Exit", Icons.Outlined.Close) { AppState.back() },
     )
     val rows = buildList {

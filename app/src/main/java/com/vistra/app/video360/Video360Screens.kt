@@ -290,7 +290,7 @@ private fun RecorderContent() {
     }
 
     Box(Modifier.fillMaxSize().background(Color.Black)) {
-        AndroidView(Modifier.fillMaxSize(), factory = { c -> PreviewView(c).also { pv -> cam.bind(owner, pv.surfaceProvider) } })
+        AndroidView(modifier = Modifier.fillMaxSize(), factory = { c -> PreviewView(c).also { pv -> cam.bind(owner, pv.surfaceProvider) } })
         IconButton({ AppState.back() }, Modifier.align(Alignment.TopStart).statusBarsPadding()) {
             Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Back", tint = Color.White)
         }
@@ -459,7 +459,7 @@ private fun Video360Content(uri: android.net.Uri) {
                                 Tool(Icons.Outlined.Vrpano, false) { prefs.viewerVr = true }
                                 Tool(Icons.Outlined.GpsFixed, false) { recenter() }
                                 if (track != null) {
-                                    Tool(Icons.Outlined.ThreeDRotation, sensorMode) { sensorMode = !sensorMode }
+                                    Tool(Icons.Outlined.Public, sensorMode) { sensorMode = !sensorMode }
                                     Tool(Icons.Outlined.Delete, false) { glHolder[0]?.renderer?.clearRequested = true }
                                     Tool(Icons.Outlined.Remove, false) { prefs.trackSyncMs = (prefs.trackSyncMs - 50).coerceIn(-1500, 1500) }
                                     Tool(Icons.Outlined.Add, false) { prefs.trackSyncMs = (prefs.trackSyncMs + 50).coerceIn(-1500, 1500) }

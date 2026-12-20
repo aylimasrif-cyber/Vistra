@@ -59,7 +59,7 @@ private fun GestureContent() {
         }
         key(prefs.gestures) {
             AndroidView(
-                Modifier.fillMaxWidth().height(220.dp).clip(RoundedCornerShape(16.dp)),
+                modifier = Modifier.fillMaxWidth().height(220.dp).clip(RoundedCornerShape(16.dp)),
                 factory = { c -> PreviewView(c).also { pv -> cam.bind(owner, pv.surfaceProvider, analysis = if (prefs.gestures) ({ img -> g.analyze(img) }) else null) } },
             )
         }

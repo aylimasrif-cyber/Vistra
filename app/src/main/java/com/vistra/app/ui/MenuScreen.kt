@@ -45,7 +45,7 @@ fun MenuScreen() {
             Item("Enter VR Camera", Icons.Outlined.Vrpano, primary = true) { AppState.go(Screen.VR_CAMERA) }
             Item("Pro Camera", Icons.Outlined.Tune) { AppState.go(Screen.PRO_CAMERA) }
             Item("Panorama Assistant", Icons.Outlined.Panorama) { AppState.go(Screen.PANORAMA) }
-            Item("Record 360\u00B0 Video", Icons.Outlined.ThreeDRotation) { AppState.go(Screen.VIDEO360_REC) }
+            Item("Record 360\u00B0 Video", Icons.Outlined.Public) { AppState.go(Screen.VIDEO360_REC) }
             Item("360\u00B0 Video Player", Icons.Outlined.SlowMotionVideo) { AppState.video360Uri = null; AppState.go(Screen.VIDEO360) }
             Item("360\u00B0 Viewer", Icons.Outlined.Language) { AppState.viewerUri = null; AppState.go(Screen.VIEWER) }
             Item("VR Theatre", Icons.Outlined.Movie) { AppState.go(Screen.THEATRE) }

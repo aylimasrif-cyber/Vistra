@@ -179,7 +179,7 @@ private fun PanoContent() {
                 Text("$done / ${targets.size}", color = VColors.Text, fontSize = 18.sp)
                 LinearProgressIndicator(progress = { if (targets.isEmpty()) 0f else done / targets.size.toFloat() }, Modifier.fillMaxWidth(), color = VColors.Blue, trackColor = VColors.Line)
                 Box(Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(16.dp))) {
-                    AndroidView(Modifier.fillMaxSize(), factory = { c ->
+                    AndroidView(modifier = Modifier.fillMaxSize(), factory = { c ->
                         PreviewView(c).also { pv -> cam.bind(owner, pv.surfaceProvider) }
                     })
                     val t = pending()

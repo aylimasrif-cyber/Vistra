@@ -50,7 +50,7 @@ private fun ProContent() {
     ScreenScaffold("Pro Camera", { AppState.back() }, scroll = false) {
         Box(Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(16.dp))) {
             AndroidView(
-                Modifier.fillMaxSize().pointerInput(Unit) {
+                modifier = Modifier.fillMaxSize().pointerInput(Unit) {
                     detectTapGestures { o ->
                         val pv = pvHolder[0] ?: return@detectTapGestures
                         cam.focusAt(pv.meteringPointFactory.createPoint(o.x, o.y))

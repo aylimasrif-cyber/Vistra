@@ -110,7 +110,7 @@ fun GalleryScreen() {
                     Thumb(e, 1024, Modifier.fillMaxWidth().height(260.dp).clip(RoundedCornerShape(12.dp)), ContentScale.Fit)
                     Text(e.name, color = VColors.Muted, fontSize = 11.sp, maxLines = 1)
                     if (e.video) {
-                        VButton("Play as 360\u00B0 video", Modifier.fillMaxWidth(), Icons.Outlined.ThreeDRotation, accent = tab == 3) {
+                        VButton("Play as 360\u00B0 video", Modifier.fillMaxWidth(), Icons.Outlined.Public, accent = tab == 3) {
                             AppState.video360Uri = e.uri; selected = null; AppState.go(Screen.VIDEO360)
                         }
                         VButton("Watch in VR Theatre", Modifier.fillMaxWidth(), Icons.Outlined.Movie, accent = true) {
