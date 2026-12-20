@@ -84,7 +84,7 @@ private fun VrCameraContent() {
     val zoomRow = listOf(
         VrItem("z-", "Out", Icons.Outlined.Remove, repeat = true) { cam.zoomBy(1f / 1.12f) },
         VrItem("z1", "1x", Icons.Outlined.ZoomOutMap) { cam.resetZoom() },
-        VrItem("z2", "2x", Icons.Outlined.ZoomIn) { cam.setZoom(2f) },
+        VrItem("z2", "2x", Icons.Outlined.ZoomIn) { cam.applyZoom(2f) },
         VrItem("z+", "In", Icons.Outlined.Add, repeat = true) { cam.zoomBy(1.12f) },
     )
     val focusRow = listOf(
@@ -113,11 +113,11 @@ private fun VrCameraContent() {
             VoiceAction.Photo -> { photo(); true }
             VoiceAction.StartRec -> { if (!cam.isRecording) toggleRec(); true }
             VoiceAction.StopRec -> { if (cam.isRecording) toggleRec(); true }
-            is VoiceAction.Torch -> { if (a.on == null) torch() else cam.setTorch(a.on); true }
+            is VoiceAction.Torch -> { if (a.on == null) torch() else cam.applyTorch(a.on); true }
             VoiceAction.ZoomIn -> { cam.zoomBy(1.4f); true }
             VoiceAction.ZoomOut -> { cam.zoomBy(1f / 1.4f); true }
             VoiceAction.ZoomReset -> { cam.resetZoom(); true }
-            is VoiceAction.ZoomTo -> { cam.setZoom(a.x); true }
+            is VoiceAction.ZoomTo -> { cam.applyZoom(a.x); true }
             VoiceAction.Focus -> { cam.focusCenter(false); true }
             VoiceAction.FocusLock -> { cam.focusCenter(true); true }
             VoiceAction.FocusUnlock -> { cam.unlockFocus(); true }

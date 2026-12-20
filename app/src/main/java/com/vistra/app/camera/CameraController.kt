@@ -219,11 +219,11 @@ class CameraController(private val ctx: Context, private val prefs: Prefs) {
     }
 
     // ---- basic controls
-    fun setZoom(ratio: Float) { camera?.cameraControl?.setZoomRatio(ratio.coerceIn(minZoom, maxZoom)) }
-    fun zoomBy(factor: Float) = setZoom(zoom * factor)
-    fun resetZoom() = setZoom(1f)
+    fun applyZoom(ratio: Float) { camera?.cameraControl?.setZoomRatio(ratio.coerceIn(minZoom, maxZoom)) }
+    fun zoomBy(factor: Float) = applyZoom(zoom * factor)
+    fun resetZoom() = applyZoom(1f)
     fun toggleTorch() { if (hasFlash) camera?.cameraControl?.enableTorch(!torch) }
-    fun setTorch(on: Boolean) { if (hasFlash) camera?.cameraControl?.enableTorch(on) }
+    fun applyTorch(on: Boolean) { if (hasFlash) camera?.cameraControl?.enableTorch(on) }
     fun setExposureIndex(i: Int) {
         camera?.cameraControl?.setExposureCompensationIndex(i.coerceIn(expMin, expMax)); expIndex = i.coerceIn(expMin, expMax)
     }
@@ -244,11 +244,11 @@ class CameraController(private val ctx: Context, private val prefs: Prefs) {
 
     // ---- pro controls (Camera2 interop)
     fun setAwb(mode: Int) { awbMode = mode; applyPro() }
-    fun setManualExposure(on: Boolean) { manualExposure = on; applyPro() }
-    fun setIso(v: Int) { iso = v; applyPro() }
+    fun applyManualExposure(on: Boolean) { manualExposure = on; applyPro() }
+    fun applyIso(v: Int) { iso = v; applyPro() }
     fun setShutter(ns: Long) { shutterNs = ns; applyPro() }
-    fun setManualFocus(on: Boolean) { manualFocus = on; applyPro() }
-    fun setFocusDiopter(v: Float) { focusDiopter = v; applyPro() }
+    fun applyManualFocus(on: Boolean) { manualFocus = on; applyPro() }
+    fun applyFocusDiopter(v: Float) { focusDiopter = v; applyPro() }
 
     private fun applyPro() {
         val c = camera ?: return

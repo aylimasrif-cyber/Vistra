@@ -79,7 +79,7 @@ private fun ProContent() {
                 VButton("Torch", Modifier.weight(1f), if (cam.torch) Icons.Outlined.FlashlightOn else Icons.Outlined.FlashlightOff, accent = cam.torch, enabled = cam.hasFlash) { cam.toggleTorch() }
             }
             if (cam.maxZoom > cam.minZoom) {
-                SliderRow("Zoom", cam.zoom, cam.minZoom..cam.maxZoom, "%.1fx".format(Locale.US, cam.zoom)) { cam.setZoom(it) }
+                SliderRow("Zoom", cam.zoom, cam.minZoom..cam.maxZoom, "%.1fx".format(Locale.US, cam.zoom)) { cam.applyZoom(it) }
             }
             if (cam.expMax > cam.expMin) {
                 SliderRow("Exposure compensation", cam.expIndex.toFloat(), cam.expMin.toFloat()..cam.expMax.toFloat(),
@@ -99,9 +99,9 @@ private fun ProContent() {
             }
             val ir = cam.isoRange; val sr = cam.shutterRange
             if (ir != null && sr != null) {
-                ToggleRow("Manual exposure", "ISO and shutter speed", cam.manualExposure) { cam.setManualExposure(it) }
+                ToggleRow("Manual exposure", "ISO and shutter speed", cam.manualExposure) { cam.applyManualExposure(it) }
                 if (cam.manualExposure) {
-                    SliderRow("ISO", cam.iso.toFloat(), ir.start.toFloat()..ir.endInclusive.toFloat(), "${cam.iso}") { cam.setIso(it.toInt()) }
+                    SliderRow("ISO", cam.iso.toFloat(), ir.start.toFloat()..ir.endInclusive.toFloat(), "${cam.iso}") { cam.applyIso(it.toInt()) }
                     val lo = ln(sr.start.toDouble()); val hi = ln(minOf(sr.endInclusive, 250_000_000L).toDouble())
                     val cur = ((ln(cam.shutterNs.toDouble()) - lo) / (hi - lo)).toFloat().coerceIn(0f, 1f)
                     val denom = 1_000_000_000.0 / cam.shutterNs
@@ -111,8 +111,8 @@ private fun ProContent() {
                 }
             }
             if (cam.minFocusDiopter > 0f) {
-                ToggleRow("Manual focus", "Far to near", cam.manualFocus) { cam.setManualFocus(it) }
-                if (cam.manualFocus) SliderRow("Focus distance", cam.focusDiopter, 0f..cam.minFocusDiopter, "%.1f D".format(Locale.US, cam.focusDiopter)) { cam.setFocusDiopter(it) }
+                ToggleRow("Manual focus", "Far to near", cam.manualFocus) { cam.applyManualFocus(it) }
+                if (cam.manualFocus) SliderRow("Focus distance", cam.focusDiopter, 0f..cam.minFocusDiopter, "%.1f D".format(Locale.US, cam.focusDiopter)) { cam.applyFocusDiopter(it) }
             }
             ToggleRow("Focus lock", "Locks focus and exposure at centre", cam.afLocked) { if (it) cam.focusCenter(true) else cam.unlockFocus() }
         }
