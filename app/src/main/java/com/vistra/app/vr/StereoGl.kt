@@ -45,7 +45,12 @@ uniform vec2 uOff;
 uniform vec2 uFlip;
 uniform float uK;
 uniform float uAsp;
+uniform float uMask;
+uniform vec2 uMaskC;
 void main() {
+  vec2 mc = vNdc - uMaskC;
+  float mk = pow(abs(mc.x), 4.0) + pow(abs(mc.y), 4.0);
+  float edge = mix(1.0, 1.0 - smoothstep(0.80, 1.0, mk), uMask);
   vec2 p = vNdc;
   vec2 pa = vec2(p.x * uAsp, p.y);
   p = p * (1.0 + uK * dot(pa, pa));
@@ -54,7 +59,7 @@ void main() {
   if (abs(q.x) > 1.0 || abs(q.y) > 1.0) { gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0); return; }
   vec2 uv = q * 0.5 + 0.5;
   vec4 tc = uTexM * vec4(uv, 0.0, 1.0);
-  gl_FragColor = texture2D(uTex, tc.xy);
+  gl_FragColor = vec4(texture2D(uTex, tc.xy).rgb * edge, 1.0);
 }
 """
 
@@ -215,6 +220,8 @@ class StereoRenderer(
         GLES20.glUniform1f(GLES20.glGetUniformLocation(prog, "uK"), prefs.calDistortion)
         GLES20.glUniform1f(GLES20.glGetUniformLocation(prog, "uAsp"), va)
         val uOff = GLES20.glGetUniformLocation(prog, "uOff")
+        val uMaskC = GLES20.glGetUniformLocation(prog, "uMaskC")
+        GLES20.glUniform1f(GLES20.glGetUniformLocation(prog, "uMask"), if (prefs.lensMask) 1f else 0f)
         // rotational time-warp: shift the (old) camera frame by how far the head has turned since it was captured
         var wx = 0f; var wy = 0f
         val tr = tracker
@@ -234,6 +241,7 @@ class StereoRenderer(
             val oy = prefs.calOffY + wy + (if (mode == StereoMode.THEATRE) shiftY else 0f)
             GLES20.glViewport(eye * eyeW, 0, eyeW, h)
             GLES20.glUniform2f(uOff, ox, oy)
+            GLES20.glUniform2f(uMaskC, sign * prefs.calSep, 0f)
             GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4)
         }
         GLES20.glDisableVertexAttribArray(aPos)

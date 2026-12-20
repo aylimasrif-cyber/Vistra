@@ -14,7 +14,7 @@ download `Vistra.apk` (or create a Release tagged `v1.1.0`), install it on the p
 3. Command line: `./gradlew testDebugUnitTest assembleDebug` -> `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Features
-- **VR Camera** - live rear-camera passthrough in split screen, gyro head tracking, gaze (dwell) buttons, touch, voice, Bluetooth controller, **hand gestures**.
+- **VR Camera** - live rear-camera passthrough with a clean lens-style view per eye (barrel distortion, rounded lens window, black surround; panel fades unless you look at it), gyro head tracking, gaze (dwell) buttons, touch, voice, Bluetooth controller, **hand gestures**.
   Photo, video, flash, zoom, focus (auto/lock), gallery, recenter, 360 photo, **360 video**, information bar controls.
 - **Mixed-reality passthrough** - true-size scaling to the headset lens FOV, rotational time-warp (latency compensation), 30 fps lock, info bar pinned in space.
 - **Hand gestures** (MediaPipe): open palm = show/hide interface, pinch = select/photo, fist = recenter.

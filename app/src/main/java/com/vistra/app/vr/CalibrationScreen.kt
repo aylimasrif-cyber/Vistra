@@ -76,6 +76,7 @@ private fun CalibrationContent() {
             VrItem("page", if (page == 0) "Page 2" else "Page 1", Icons.Outlined.SwapHoriz) { page = 1 - page },
             VrItem("true", "True size", Icons.Outlined.Straighten) { trueSize() },
             VrItem("warp", "Warp", Icons.Outlined.Speed, active = prefs.timewarp) { prefs.timewarp = !prefs.timewarp },
+            VrItem("mask", "Lens look", Icons.Outlined.PanoramaFishEye, active = prefs.lensMask) { prefs.lensMask = !prefs.lensMask },
         )
     )
 

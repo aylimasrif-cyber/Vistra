@@ -194,7 +194,7 @@ fun VrStereoOverlay(
                                 InfoBar(
                                     app.hud, prefs,
                                     Modifier.align(if (prefs.hudTop) Alignment.TopCenter else Alignment.BottomCenter)
-                                        .padding(horizontal = 10.dp, vertical = 8.dp).fillMaxWidth(),
+                                        .fillMaxWidth(0.72f).padding(vertical = 26.dp),
                                     drive = eye == 0,
                                 )
                             }
@@ -210,8 +210,13 @@ fun VrStereoOverlay(
                         // world-anchored panel
                         Box(
                             Modifier.align(Alignment.Center).graphicsLayer {
-                                translationX = wrapAngle(anchorYaw - tracker.yaw) * pxPerRad
-                                translationY = -(anchorPitch - tracker.pitch) * pxPerRad
+                                val dx = wrapAngle(anchorYaw - tracker.yaw)
+                                val dy = anchorPitch - tracker.pitch
+                                translationX = dx * pxPerRad
+                                translationY = -dy * pxPerRad
+                                // clean real view: the panel only appears when you look towards it
+                                val d = kotlin.math.sqrt(dx * dx + dy * dy)
+                                alpha = ((0.62f - d) / 0.30f).coerceIn(0f, 1f)
                             }
                         ) {
                             Column(

@@ -13,8 +13,8 @@ android {
         applicationId = "com.vistra.app"
         minSdk = 29
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
         ndk { abiFilters += listOf("arm64-v8a") }   // Galaxy A25 is arm64; keeps the APK small
     }
     buildTypes { release { isMinifyEnabled = false } }

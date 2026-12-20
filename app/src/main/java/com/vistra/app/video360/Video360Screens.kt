@@ -94,17 +94,19 @@ uniform samplerExternalOES uTex;
 uniform mat4 uTexM;
 uniform vec3 uR; uniform vec3 uU; uniform vec3 uF;
 uniform vec2 uTan; uniform vec2 uOff;
-uniform float uK; uniform float uAsp;
+uniform float uK; uniform float uAsp; uniform float uMask;
 const float PI = 3.14159265;
 void main() {
   vec2 p0 = vNdc - uOff;
+  float mk = pow(abs(p0.x), 4.0) + pow(abs(p0.y), 4.0);
+  float edge = mix(1.0, 1.0 - smoothstep(0.80, 1.0, mk), uMask);
   vec2 pa = vec2(p0.x * uAsp, p0.y);
   vec2 p = p0 * (1.0 + uK * dot(pa, pa));
   vec3 d = normalize(uF + uR * (p.x * uTan.x) + uU * (p.y * uTan.y));
   float az = atan(d.x, d.y);
   float el = asin(clamp(d.z, -1.0, 1.0));
   vec4 tc = uTexM * vec4(az / (2.0 * PI) + 0.5, 0.5 + el / PI, 0.0, 1.0);
-  gl_FragColor = texture2D(uTex, tc.xy);
+  gl_FragColor = vec4(texture2D(uTex, tc.xy).rgb * edge, 1.0);
 }
 """
 
@@ -218,15 +220,17 @@ class Video360Renderer(private val prefs: Prefs, private val glView: GLSurfaceVi
         GLES20.glUniform3f(GLES20.glGetUniformLocation(prog, "uF"), sin(y) * cos(p), cos(y) * cos(p), sin(p))
         val uTan = GLES20.glGetUniformLocation(prog, "uTan"); val uOff = GLES20.glGetUniformLocation(prog, "uOff")
         val uK = GLES20.glGetUniformLocation(prog, "uK"); val uAsp = GLES20.glGetUniformLocation(prog, "uAsp")
+        val uMask = GLES20.glGetUniformLocation(prog, "uMask")
         if (!vr) {
             GLES20.glViewport(0, 0, w, h)
             val ty = tan(fovY / 2f); val asp = w.toFloat() / h
             GLES20.glUniform2f(uTan, ty * asp, ty); GLES20.glUniform2f(uOff, 0f, 0f)
-            GLES20.glUniform1f(uK, 0f); GLES20.glUniform1f(uAsp, asp)
+            GLES20.glUniform1f(uK, 0f); GLES20.glUniform1f(uAsp, asp); GLES20.glUniform1f(uMask, 0f)
             drawQuad(prog)
         } else {
             val ew = w / 2; val asp = ew.toFloat() / h; val ty = tan(0.75f)
             GLES20.glUniform2f(uTan, ty * asp, ty); GLES20.glUniform1f(uK, prefs.calDistortion); GLES20.glUniform1f(uAsp, asp)
+            GLES20.glUniform1f(uMask, if (prefs.lensMask) 1f else 0f)
             for (eye in 0..1) {
                 GLES20.glViewport(eye * ew, 0, ew, h)
                 GLES20.glUniform2f(uOff, (if (eye == 0) -1f else 1f) * prefs.calSep, prefs.calOffY)

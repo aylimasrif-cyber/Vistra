@@ -62,11 +62,12 @@ class Prefs(ctx: Context) {
     var calOffX by Pref(sp, "cal_offx", 0f)
     var calOffY by Pref(sp, "cal_offy", 0f)
     var calScale by Pref(sp, "cal_scale", 1f)
-    var calDistortion by Pref(sp, "cal_dist", 0f)
+    var calDistortion by Pref(sp, "cal_dist", 0.30f)
     var calRot180 by Pref(sp, "cal_rot180", false)
     var calRotAdjust by Pref(sp, "cal_rot_adj", 0)        // 0/90/180/270 safety net
     var calMirror by Pref(sp, "cal_mirror", false)
     var calGrid by Pref(sp, "cal_grid", false)
+    var lensMask by Pref(sp, "lens_mask", true)           // rounded lens-window look with black surround
 
     // VR interaction
     var gazeEnabled by Pref(sp, "gaze", true)
@@ -112,7 +113,7 @@ class Prefs(ctx: Context) {
     var voiceMuteBeep by Pref(sp, "voice_mute_beep", true)
 
     fun resetCalibration() {
-        calSep = 0f; calOffX = 0f; calOffY = 0f; calScale = 1f; calDistortion = 0f
+        calSep = 0f; calOffX = 0f; calOffY = 0f; calScale = 1f; calDistortion = 0.30f; lensMask = true
         calRot180 = false; calRotAdjust = 0; calMirror = false
     }
 
