@@ -1,0 +1,18 @@
+# Gradle / Android Studio
+.gradle/
+build/
+*/build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+# downloaded at build time (8 MB), not committed
+app/src/main/assets/hand_landmarker.task
+# OS
+.DS_Store
+Thumbs.db
+# signing material must never be committed
+*.jks
+*.keystore
