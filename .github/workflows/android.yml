@@ -21,7 +21,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      - name: Android SDK (preinstalled on the runner; make sure platform 34 is there)
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-34" "build-tools;34.0.0" > /dev/null || true
 
       - uses: gradle/actions/setup-gradle@v4
 
@@ -29,10 +33,26 @@ jobs:
         run: chmod +x gradlew
 
       - name: Unit tests (stitching, gestures, voice, tracks, warp)
-        run: ./gradlew testDebugUnitTest --stacktrace
+        run: |
+          set -o pipefail
+          ./gradlew testDebugUnitTest --stacktrace 2>&1 | tee build.log
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: |
+          set -o pipefail
+          ./gradlew assembleDebug --stacktrace 2>&1 | tee -a build.log
+
+      - name: Show build errors as annotations
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import re
+          lines = [l.rstrip() for l in open('build.log', errors='replace')]
+          keep = [l[:260] for l in lines if re.search(r'^e: |error:|FAILED|What went wrong|Caused by|Could not|Unresolved|not found|No such', l)]
+          keep = keep[:60]
+          for i in range(0, len(keep), 12):
+              print('::error title=Build log (part %d)::' % (i // 12 + 1) + '%0A'.join(keep[i:i + 12]).replace('%', '%25').replace('%250A', '%0A'))
+          PY
 
       - name: Name the APK
         run: cp app/build/outputs/apk/debug/app-debug.apk Vistra.apk
@@ -41,13 +61,6 @@ jobs:
         with:
           name: Vistra-APK
           path: Vistra.apk
-
-      - name: Upload test report on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-reports
-          path: app/build/reports
 
       - name: Attach APK to the GitHub Release (tags like v1.1.0)
         if: startsWith(github.ref, 'refs/tags/v')
